@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+service VendasService {
+  rpc GetSalesCount (Empty) returns (SalesCountReply);
+  rpc GetMaxIndividualSale (Empty) returns (MaxSaleReply);
+  rpc GetBusiestDay (Empty) returns (BusiestDayReply);
+  rpc GetProductWithMaxVolume (Empty) returns (MaxVolumeReply);
+  rpc GetWarehouseMaxRevenue (Empty) returns (WarehouseRevenueReply);
+}
+
+message Empty {}
+
+message SalesCountReply {
+  int32 total = 1;
+}
+
+message MaxSaleReply {
+  string date = 1;
+  string product_line = 2;
+  double total = 3;
+}
+
+message BusiestDayReply {
+  string date = 1;
+  int32 count = 2;
+}
+
+message MaxVolumeReply {
+  string product_line = 1;
+  int32 volume = 2;
+}
+
+message WarehouseRevenueReply {
+  string warehouse = 1;
+  double revenue = 2;
+}

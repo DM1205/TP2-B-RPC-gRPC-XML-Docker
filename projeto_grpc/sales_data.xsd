@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="vendas">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="venda" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="date" type="xs:date"/>
+              <xs:element name="warehouse" type="xs:string"/>
+              <xs:element name="client_type" type="xs:string"/>
+              <xs:element name="product_line" type="xs:string"/>
+              <xs:element name="quantity" type="xs:integer"/>
+              <xs:element name="unit_price" type="xs:decimal"/>
+              <xs:element name="total" type="xs:decimal"/>
+              <xs:element name="payment" type="xs:string"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

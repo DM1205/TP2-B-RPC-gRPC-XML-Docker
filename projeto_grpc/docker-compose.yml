@@ -1,0 +1,20 @@
+services:
+  servidor_grpc:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vendas_grpc_server
+    ports:
+      - "9000:9000"
+    restart: always
+
+  cliente_grpc:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vendas_grpc_client
+    depends_on:
+      - servidor_grpc
+    command: ["python", "cliente_grpc.py"]
+    stdin_open: true
+    tty: true

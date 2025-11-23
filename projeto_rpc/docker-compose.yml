@@ -1,0 +1,20 @@
+services:
+  servidor_rpc:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vendas_xmlrpc_server
+    ports:
+      - "9000:9000"
+    restart: always
+
+  cliente_rpc:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vendas_xmlrpc_client
+    depends_on:
+      - servidor_rpc
+    command: ["python", "cliente_rpc.py"]
+    stdin_open: true
+    tty: true
