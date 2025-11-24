@@ -41,6 +41,7 @@ def main():
         print(f"\n[ERRO DE INICIALIZAÇÃO] Não foi possível criar o proxy RPC: {e}")
         sys.exit(1)
 
+    # Ciclo infinito de recolha de opções do utilizador até sair
     while True:
         menu()
         opcao = input("Escolha a opção: ")
@@ -54,7 +55,6 @@ def main():
             resp = handle_rpc_call(proxy, 'get_max_individual_sale')
             if resp:
                 print("\n--- Maior Venda Individual ---")
-                # ... (resto da lógica)
                 print(f"Produto: {resp['produto']}")
                 print(f"Data: {resp['data']}")
                 print(f"Valor Total: {resp['total']:.2f} €")
@@ -63,7 +63,6 @@ def main():
             resp = handle_rpc_call(proxy, 'get_busiest_day')
             if resp:
                 print("\n--- Dia com Mais Vendas ---")
-                # ... (resto da lógica)
                 print(f"Data: {resp['data']}")
                 print(f"Número de Vendas: {resp['contagem']}")
 
@@ -71,7 +70,6 @@ def main():
             resp = handle_rpc_call(proxy, 'get_product_with_max_volume')
             if resp:
                 print("\n--- Produto de Maior Volume ---")
-                # ... (resto da lógica)
                 print(f"Produto: {resp['produto']}")
                 print(f"Quantidade Total: {resp['volume']} unidades")
 
@@ -79,7 +77,6 @@ def main():
             resp = handle_rpc_call(proxy, 'get_warehouse_max_revenue')
             if resp:
                 print("\n--- Armazém de Maior Receita ---")
-                # ... (resto da lógica)
                 print(f"Armazém: {resp['armazem']}")
                 print(f"Receita Total: {resp['receita']:.2f} €")
 
